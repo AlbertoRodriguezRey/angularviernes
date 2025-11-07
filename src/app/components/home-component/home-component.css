@@ -1,0 +1,136 @@
+/* Home component professional styles
+	 - Pure component-level dark/light theme via the #theme-toggle checkbox
+	 - Responsive layout, subtle animations, and accessible contrasts
+	 - No external files required
+*/
+
+:root {
+	--bg: #0f1724; /* dark fallback */
+	--surface: #0b1220;
+	--card: #0f1724;
+	--text: #e6eef8;
+	--muted: #9fb0c8;
+	--accent: #7c5cff;
+	--accent-2: #3ddc97;
+	--glass: rgba(255,255,255,0.04);
+	--glass-2: rgba(255,255,255,0.02);
+	--ghost-border: rgba(255,255,255,0.06);
+}
+
+/* Default (light) theme variables when toggle is unchecked */
+#theme-toggle:not(:checked) ~ .home-hero,
+#theme-toggle:not(:checked) ~ .features,
+#theme-toggle:not(:checked) ~ .home-footer {
+	--bg: #f7fbff;
+	--surface: #ffffff;
+	--card: #ffffff;
+	--text: #022b3a;
+	--muted: #4b6b7a;
+	--accent: #2563eb; /* blue */
+	--accent-2: #059669; /* green */
+	--glass: rgba(2,43,58,0.04);
+	--glass-2: rgba(2,43,58,0.02);
+	--ghost-border: rgba(2,43,58,0.08);
+}
+
+/* Dark theme when checked */
+#theme-toggle:checked ~ .home-hero,
+#theme-toggle:checked ~ .features,
+#theme-toggle:checked ~ .home-footer {
+	--bg: #071028;
+	--surface: #071027;
+	--card: #0b1320;
+	--text: #e6eef8;
+	--muted: #9fb0c8;
+	--accent: #7c5cff;
+	--accent-2: #3ddc97;
+	--glass: rgba(255,255,255,0.03);
+	--glass-2: rgba(255,255,255,0.01);
+	--ghost-border: rgba(255,255,255,0.06);
+}
+
+/* Basic resets for this component only */
+.theme-toggle { position: absolute; left: -9999px; }
+
+.home-hero {
+	min-height: 60vh;
+	display: flex;
+	align-items: center;
+	padding: 6vw 6vw;
+	box-sizing: border-box;
+	background: linear-gradient(120deg, rgba(255,255,255,0.02), rgba(0,0,0,0));
+	color: var(--text);
+	background-color: var(--bg);
+	position: relative;
+	overflow: hidden;
+}
+
+/* Theme switch fixed in the top-right corner of the hero */
+.theme-hint { position: absolute; top: 18px; right: 18px; display:flex; gap:0.6rem; align-items:center; z-index:5 }
+
+.hero-content { max-width: 1000px; z-index: 2; display:flex; flex-direction:column; gap:1rem; align-items:flex-start }
+.brand { margin-bottom: 0.2rem; }
+.title {
+	font-size: clamp(2rem, 4.5vw, 3.6rem);
+	line-height: 1.02;
+	margin: 0;
+	letter-spacing: -0.02em;
+	font-weight: 700;
+	color: var(--text);
+	text-shadow: 0 6px 18px rgba(2,8,23,0.35);
+}
+.tagline { margin: 0.25rem 0 1rem; color: var(--muted); font-weight:500 }
+.lead { font-size: 1.125rem; margin-bottom: 1.25rem; color: var(--muted); max-width: 60ch }
+
+.hero-ctas { display:flex; gap:0.75rem; align-items:center; flex-wrap:wrap; margin-top:4px }
+.btn { display:inline-flex; align-items:center; gap:0.6rem; padding:0.7rem 1.15rem; border-radius:12px; text-decoration:none; font-weight:600; transition:transform .18s ease, box-shadow .18s ease; }
+.btn:focus { outline: 3px solid rgba(99,102,241,0.18); outline-offset:3px }
+.btn.primary { background: linear-gradient(90deg,var(--accent),var(--accent-2)); color:white; box-shadow: 0 8px 28px rgba(33,20,80,0.28); }
+.btn.ghost { background: transparent; border:1px solid var(--ghost-border); color:var(--text) }
+.btn:hover { transform: translateY(-4px); }
+
+.theme-switch { display:inline-grid; place-items:center; width:48px; height:30px; border-radius:20px; background:linear-gradient(180deg,var(--glass),var(--glass-2)); border:1px solid rgba(255,255,255,0.04); cursor:pointer; transition:transform .2s ease; padding:4px }
+.theme-switch .sun, .theme-switch .moon { font-size:0.9rem }
+
+/* Glowing animated background blobs */
+.glow { position:absolute; border-radius:50%; filter:blur(36px); opacity:0.75; transform: translate3d(0,0,0); mix-blend-mode:screen; }
+.glow-1 { width:480px; height:480px; left:-8%; top:-20%; background: radial-gradient(circle at 30% 30%, rgba(124,92,255,0.9), rgba(124,92,255,0.25) 40%, transparent 60%); animation: float 12s ease-in-out infinite; }
+.glow-2 { width:360px; height:360px; right:-6%; bottom:-12%; background: radial-gradient(circle at 70% 70%, rgba(61,220,151,0.85), rgba(61,220,151,0.2) 40%, transparent 60%); animation: float 14s ease-in-out infinite reverse; }
+
+@keyframes float {
+	0% { transform: translateY(0) scale(1); }
+	50% { transform: translateY(-18px) scale(1.03); }
+	100% { transform: translateY(0) scale(1); }
+}
+
+/* Features */
+.features { padding: 3.5rem 6vw; background: linear-gradient(180deg, transparent, rgba(0,0,0,0.02)); color:var(--text); }
+.features-title { text-align:center; margin:0 0 2rem; font-size:1.5rem }
+.grid { display:grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); gap:1.1rem; max-width:1100px; margin:0 auto }
+.card { background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.02)); padding:1.25rem; border-radius:12px; box-shadow: 0 6px 18px rgba(2,8,23,0.25); transition:transform .18s ease, box-shadow .18s ease; border:1px solid rgba(255,255,255,0.03); }
+.card h3 { margin:0 0 0.5rem }
+.card p { margin:0; color:var(--muted) }
+.card:hover { transform: translateY(-8px); box-shadow: 0 14px 40px rgba(2,8,23,0.35) }
+
+.home-footer { padding:1.5rem 6vw; text-align:center; color:var(--muted); background:transparent }
+
+/* Responsive tweaks */
+@media (max-width:800px) {
+	.home-hero { padding:6vw 5vw 4vw }
+	.lead { font-size:1rem }
+	.glow-1, .glow-2 { display:none }
+	.hero-content { align-items:center; text-align:center }
+	.hero-ctas { justify-content:center }
+	.theme-hint { top:12px; right:12px }
+}
+
+/* Small accessibility: high-contrast forced */
+@media (prefers-contrast: more) {
+	.btn.primary { box-shadow: 0 10px 30px rgba(0,0,0,0.45) }
+}
+
+/* visually-hidden helper */
+.visually-hidden { position:absolute !important; height:1px; width:1px; overflow:hidden; clip:rect(1px,1px,1px,1px); white-space:nowrap }
+
+/* End of component styles */
+

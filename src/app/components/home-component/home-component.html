@@ -1,0 +1,53 @@
+<!-- Theme toggle (pure CSS): the checkbox controls CSS variables for the component -->
+<input id="theme-toggle" class="theme-toggle" type="checkbox" aria-label="Alternar modo claro/oscuro">
+
+<section class="home-hero">
+	<div class="glow glow-1" aria-hidden="true"></div>
+	<div class="glow glow-2" aria-hidden="true"></div>
+
+	<!-- Theme switch positioned absolutely for consistent placement -->
+	<div class="theme-hint" aria-hidden="false">
+		<label for="theme-toggle" class="theme-switch" title="Alternar tema" aria-hidden="false">
+			<span class="sun" aria-hidden="true">☀️</span>
+			<span class="moon" aria-hidden="true">🌙</span>
+		</label>
+		<small class="visually-hidden">Alternar modo claro/oscuro</small>
+	</div>
+
+	<div class="hero-content">
+		<header class="brand">
+			<h1 class="title">Angularviernes</h1>
+			<p class="tagline">Interfaces limpias. Experiencias memorables.</p>
+		</header>
+
+		<p class="lead">Construye aplicaciones web modernas con un diseño elegante, accesible y con animaciones sutiles que transmiten calidad profesional.</p>
+
+		<div class="hero-ctas">
+			<a routerLink="/personas" class="btn primary">Ver Personas</a>
+			<a href="#features" class="btn ghost">Características</a>
+		</div>
+	</div>
+</section>
+
+<section id="features" class="features">
+	<h2 class="features-title">Qué encontrarás</h2>
+	<div class="grid">
+		<article class="card">
+			<h3>Diseño profesional</h3>
+			<p>Paleta armoniosa, tipografía clara y jerarquía visual que guía al usuario.</p>
+		</article>
+		<article class="card">
+			<h3>Interacciones suaves</h3>
+			<p>Animaciones CSS optimizadas que añaden dinamismo sin distraer.</p>
+		</article>
+		<article class="card">
+			<h3>Modo oscuro</h3>
+			<p>Soporte integrado para modo claro y oscuro, respetando contraste y accesibilidad.</p>
+		</article>
+	</div>
+</section>
+
+<footer class="home-footer">
+	<small>© <span class="year">2025</span> Angularviernes — Hecho con ❤️ y CSS moderno.</small>
+</footer>
+
